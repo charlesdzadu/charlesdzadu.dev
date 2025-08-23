@@ -1,118 +1,80 @@
 [
 	{
-		"title": "professional-info",
-		"icon": "ri-terminal-box-fill",
+		"title": "_explorer",
 		"folders": [
 			{
-				"title": "experience",
+				"title": "_why_me",
 				"color": "text-orange",
-				"links": [
-					{
-						"title": "enterprise",
-						"href": "/about/experience-enterprise"
-					}
-				]
+				"isFile": true,
+				"href": "#why-me"
 			},
 			{
-				"title": "skills",
-				"color": "text-green-light",
-				"links": [
-					{
-						"title": "frontend",
-						"href": "/about/skills-frontend"
-					},
-					{
-						"title": "backend",
-						"href": "/about/skills-backend"
-					},
-					{
-						"title": "mobile",
-						"href": "/about/skills-mobile"
-					}
-				]
-			},
-			{
-				"title": "certificates",
+				"title": "_experiences",
 				"color": "text-purple",
+				"isFile": true,
+				"href": "#experiences"
+			},
+			{
+				"title": "_skills",
+				"color": "text-green-light",
+				"isFolder": true,
 				"links": [
 					{
-						"title": "openclassrooms",
-						"href": "/about/certificates-openclassrooms"
+						"title": "_frontend",
+						"href": "#skills-frontend"
 					},
 					{
-						"title": "udemy",
-						"href": "/about/certificates-udemy"
-					}
-				]
-			}
-		]
-	},
-	{
-		"title": "personal-info",
-		"icon": "ri-user-4-fill",
-		"folders": [
-			{
-				"title": "bio",
-				"color": "text-orange",
-				"links": [
-					{
-						"title": "personal-info",
-						"href": "/about/personal-info"
-					}
-				]
-			},
-			{
-				"title": "interests",
-				"color": "text-green-light",
-				"links": []
-			},
-			{
-				"title": "education",
-				"color": "text-blue-dark",
-				"links": [
-					{
-						"title": "high-school",
-						"href": "/about/high-school"
+						"title": "_backend",
+						"href": "#skills-backend"
 					},
 					{
-						"title": "university",
-						"href": "/about/university"
+						"title": "_mobile",
+						"href": "#skills-mobile"
+					},
+					{
+						"title": "_devops",
+						"href": "#skills-devops"
 					}
 				]
-			}
-		]
-	},
-	{
-		"title": "hobbies-info",
-		"icon": "ri-gamepad-fill",
-		"folders":[
+			},
 			{
-				"title": "musics",
+				"title": "_educations",
 				"color": "text-blue-dark",
-				"links": [
-					{
-						"title": "works-playlists",
-						"href": "/about/works-playlists"
-					}
-				]
+				"isFile": true,
+				"href": "#educations"
 			},
 			{
-				"title": "books",
-				"color": "text-orange",
-				"links": [
-					{
-						"title": "already-reads",
-						"href": "/about/already-reads"
-					}
-				]
+				"title": "_certificates",
+				"color": "text-yellow-500",
+				"isFile": true,
+				"href": "#certificates"
 			},
 			{
-				"title": "games",
-				"color": "text-green-light",
+				"title": "_languages",
+				"color": "text-green-500",
+				"isFile": true,
+				"href": "#languages"
+			},
+			{
+				"title": "_hobbies",
+				"color": "text-purple",
+				"isFolder": true,
 				"links": [
 					{
-						"title": "have-to-try",
-						"href": "/about/games-have-to-try"
+						"title": "_musics",
+						"href": "#hobbies-music"
+					},
+					{
+						"title": "_movies",
+						"href": "#hobbies-movies"
+					},
+					{
+						"title": "_books",
+						"href": "#hobbies-books"
+					},
+					{
+						"title": "_games",
+						"href": "#hobbies-games"
 					}
 				]
 			}

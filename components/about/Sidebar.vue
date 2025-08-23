@@ -1,39 +1,45 @@
 <template>
 	<SidebarBase>
 		<div class="flex h-full">
-			<div class="w-[90px] flex flex-col gap-8 py-6">
-				<template v-for="menu in aboutMenu" :key="menu.icon">
-					<button @click="setActiveMenu(menu)" class="hover:text-white transition-colors"
-					:class="{'text-white': data.activeMenu && menu.title == data.activeMenu.title}">
-						<i :class="menu.icon" class="ri-xl"></i>
-					</button>
-				</template>
-
-
-			</div>
 			<LineV></LineV>
 			<div class="flex flex-col w-full">
 				<div class="flex justify-start items-center gap-3 py-3 text-white pl-4">
 					<i class="ri-arrow-down-s-fill"></i>
-					<h2>{{ data.activeMenu.title }}</h2>
+					<h2>_explorer</h2>
 				</div>
 				<LineH></LineH>
 				<div class="px-4 py-5 flex flex-col gap-2">
-					<template v-for="folder in data.activeMenu.folders">
-						<div class="flex flex-col gap-2">
-							<button @click="setActiveFolder(folder)" class="flex gap-2 group">
-								<i class="ri-arrow-right-s-line group-hover:text-white transition-all "
-									:class="{ 'rotate-90': data.activeFolder && folder.title == data.activeFolder.title }"></i>
+					<template v-for="folder in menuData">
+						<!-- File items (no children) -->
+						<a v-if="folder.isFile" 
+							:href="folder.href" 
+							@click="handleLinkClick"
+							class="flex gap-2 group cursor-pointer"
+							:class="{ 'text-white': isActive(folder.href) }">
+							<i class="ri-markdown-fill transition-colors"
+								:class="{ 'text-white': isActive(folder.href), 'group-hover:text-white': !isActive(folder.href) }"></i>
+							<span class="transition-colors"
+								:class="{ 'text-white': isActive(folder.href), 'group-hover:text-white': !isActive(folder.href) }">{{ folder.title }}</span>
+						</a>
+						
+						<!-- Folder items (with children) -->
+						<div v-else-if="folder.isFolder" class="flex flex-col gap-2">
+							<button @click="toggleFolder(folder.title)" class="flex gap-2 group">
 								<i class="ri-folder-3-fill" :class="folder.color"></i>
 								<span class="group-hover:text-white transition-colors">{{ folder.title }}</span>
 							</button>
-							<div v-show="data.activeFolder && folder.title == data.activeFolder.title"
+							<div v-show="openFolders.includes(folder.title)"
 								class="flex flex-col gap-2 pl-6">
 								<template v-for="link in folder.links">
-									<NuxtLink :href="link.href" class="flex gap-2 group">
-										<i class="ri-markdown-fill group-hover:text-white transition-colors"></i>
-										<span class="group-hover:text-white transition-colors">{{ link.title }}</span>
-									</NuxtLink>
+									<a :href="link.href" 
+										@click="handleLinkClick"
+										class="flex gap-2 group cursor-pointer"
+										:class="{ 'text-white': isActive(link.href) }">
+										<i class="ri-markdown-fill transition-colors"
+											:class="{ 'text-white': isActive(link.href), 'group-hover:text-white': !isActive(link.href) }"></i>
+										<span class="transition-colors"
+											:class="{ 'text-white': isActive(link.href), 'group-hover:text-white': !isActive(link.href) }">{{ link.title }}</span>
+									</a>
 								</template>
 							</div>
 						</div>
@@ -63,43 +69,40 @@
 <script setup>
 import aboutMenu from '~/data/about_menu'
 
-const route = useRoute();
-
-let data = reactive({
-	activeMenu: null,
-	activeFolder: null,
+const props = defineProps({
+	activeSection: {
+		type: String,
+		default: 'why-me'
+	}
 })
 
-const setActiveMenu = (menu) => {
-	if (menu) {
-		data.activeMenu = menu;
-		return;
-	}
-	let path = route.path
-	for (let menu of aboutMenu) {
-		for (let folder of menu.folders) {
-			for (let link of folder.links) {
-				if (link.href === path) {
-					data.activeMenu = menu;
-					data.activeFolder = folder;
-					return;
-				}
-			}
-		}
+const menuData = computed(() => {
+	return aboutMenu[0]?.folders || []
+})
+
+const openFolders = ref(['_skills', '_hobbies'])
+
+const toggleFolder = (folderTitle) => {
+	const index = openFolders.value.indexOf(folderTitle)
+	if (index > -1) {
+		openFolders.value.splice(index, 1)
+	} else {
+		openFolders.value.push(folderTitle)
 	}
 }
 
-
-
-const setActiveFolder = (folder) => {
-	if (folder && folder.title != data.activeFolder.title) {
-		data.activeFolder = folder;
-		return;
-	}
+const isActive = (href) => {
+	const sectionId = href.replace('#', '')
+	return props.activeSection === sectionId
 }
 
-setActiveMenu()
-
-
-
+const handleLinkClick = (e) => {
+	e.preventDefault()
+	const href = e.currentTarget.getAttribute('href')
+	const elementId = href.replace('#', '')
+	const element = document.getElementById(elementId)
+	if (element) {
+		element.scrollIntoView({ behavior: 'smooth' })
+	}
+}
 </script>
