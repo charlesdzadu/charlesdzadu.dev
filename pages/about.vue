@@ -74,6 +74,7 @@
 </template>
 
 <script setup>
+import { nextTick } from 'vue'
 import WhyMe from '~/components/about/sections/WhyMe.vue'
 import Experiences from '~/components/about/sections/Experiences.vue'
 import SkillsFrontend from '~/components/about/sections/SkillsFrontend.vue'
@@ -115,41 +116,44 @@ const handleScroll = () => {
 }
 
 onMounted(() => {
-	const sections = [
-		'why-me', 'experiences', 'skills-frontend', 'skills-backend', 
-		'skills-mobile', 'skills-devops', 'educations', 'certificates', 
-		'languages', 'hobbies-music', 'hobbies-movies', 'hobbies-books', 'hobbies-games'
-	]
-	
-	const observerOptions = {
-		root: scrollContainer.value,
-		rootMargin: '-20% 0px -70% 0px',
-		threshold: 0
-	}
-	
-	const observer = new IntersectionObserver((entries) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-				activeSection.value = entry.target.id
-			}
-		})
-	}, observerOptions)
-	
-	sections.forEach(section => {
-		const element = document.getElementById(section)
-		if (element) {
-			observer.observe(element)
+	// Use nextTick to ensure the DOM is fully rendered
+	nextTick(() => {
+		const sections = [
+			'why-me', 'experiences', 'skills-frontend', 'skills-backend', 
+			'skills-mobile', 'skills-devops', 'educations', 'certificates', 
+			'languages', 'hobbies-music', 'hobbies-movies', 'hobbies-books', 'hobbies-games'
+		]
+		
+		const observerOptions = {
+			root: scrollContainer.value,
+			rootMargin: '-20% 0px -70% 0px',
+			threshold: 0
 		}
-	})
-	
-	onUnmounted(() => {
+		
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					activeSection.value = entry.target.id
+				}
+			})
+		}, observerOptions)
+		
 		sections.forEach(section => {
 			const element = document.getElementById(section)
 			if (element) {
-				observer.unobserve(element)
+				observer.observe(element)
 			}
 		})
-		observer.disconnect()
+		
+		onUnmounted(() => {
+			sections.forEach(section => {
+				const element = document.getElementById(section)
+				if (element) {
+					observer.unobserve(element)
+				}
+			})
+			observer.disconnect()
+		})
 	})
 })
 </script>
