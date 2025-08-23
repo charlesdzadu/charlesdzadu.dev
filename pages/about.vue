@@ -2,8 +2,8 @@
 	<div class="w-full h-full flex flex-col lg:flex-row overflow-hidden">
 		<AboutSidebar class="hidden lg:flex" :activeSection="activeSection"></AboutSidebar>
 		<AboutMobileSidebar class="flex lg:hidden" :activeSection="activeSection"></AboutMobileSidebar>
-		<AboutBase title="about-me">
-			<div ref="scrollContainer" class="w-full h-full overflow-y-auto scroll-smooth">
+		<AboutBase title="about-me" :scrollProgress="scrollProgress">
+			<div ref="scrollContainer" class="w-full h-full overflow-y-auto scroll-smooth no-scrollbar" @scroll="handleScroll">
 				<!-- Why Me Section -->
 				<section id="why-me" class="scroll-mt-4">
 					<WhyMe />
@@ -96,6 +96,23 @@ useSeoMeta({
 
 const scrollContainer = ref(null)
 const activeSection = ref('why-me')
+const scrollProgress = ref(0)
+
+const handleScroll = () => {
+	if (!scrollContainer.value) return
+	
+	const element = scrollContainer.value
+	const scrollTop = element.scrollTop
+	const scrollHeight = element.scrollHeight
+	const clientHeight = element.clientHeight
+	
+	// Calculate scroll percentage
+	const maxScroll = scrollHeight - clientHeight
+	if (maxScroll > 0) {
+		const percentage = (scrollTop / maxScroll) * 100
+		scrollProgress.value = Math.min(100, Math.max(0, percentage))
+	}
+}
 
 onMounted(() => {
 	const sections = [
@@ -137,4 +154,15 @@ onMounted(() => {
 })
 </script>
 
+<style scoped>
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
 
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+	-ms-overflow-style: none;  /* IE and Edge */
+	scrollbar-width: none;  /* Firefox */
+}
+</style>
