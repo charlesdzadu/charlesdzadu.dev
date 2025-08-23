@@ -167,9 +167,9 @@ let data = reactive({
 
 
 useSeoMeta({
-	title: 'Contact me',
-	description: 'Do you have any questions?',
-	keywords: 'contact, questions, email, message, form',
+	title: 'Contact DZADU K. Charles - Engineering Manager',
+	description: 'Get in touch with DZADU K. Charles - Engineering Manager and Software Engineer based in Lomé, Togo. Available for collaboration and consulting.',
+	keywords: 'contact, DZADU K. Charles, Engineering Manager, Software Engineer, charles@dzadu.dev, Lomé, Togo, LinkedIn, GitHub, consultation, collaboration',
 })
 
 </script>

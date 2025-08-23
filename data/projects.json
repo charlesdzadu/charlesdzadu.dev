@@ -1,40 +1,64 @@
 [
 	{
+		"title": "EdoMatch - Engineering Manager",
+		"category": "_web_application",
+		"excerpt": "Job matching platform with AI recommendations",
+		"description": "Developed recommendation algorithm using vector database achieving 75% match improvement. Managed multicultural team scaling to 100,000+ active users. Built Screening Pro for AI resume analysis (10,000/hour) and custom chatbot reducing CS work by 60%",
+		"link": "https://www.edomatch.com",
+		"image": "https://www.edomatch.com/og-image.png",
+		"screenshot": [],
+		"technologies": [
+			"Python",
+			"FastAPI",
+			"MongoDB",
+			"Meilisearch",
+			"Redis",
+			"Celery",
+			"Vector Database",
+			"AI/ML"
+		]
+	},
+	{
 		"title": "Makifaa",
 		"category": "_web_application",
-		"excerpt": "Africa media stock photography",
-		"description": "A best africa images, photos, vectors stock photography",
+		"excerpt": "Africa media stock photography marketplace",
+		"description": "Led backend development for innovative image bank and marketplace empowering Africa's creative community. Engineered scalable infrastructure handling thousands of GB parallel uploads, implemented vector search, integrated Stripe payments, and multi-language support",
 		"link": "https://www.makifaa.com",
 		"image": "https://www.makifaa.com/images/makifaa.png",
 		"screenshot": [],
 		"technologies": [
-			"Nuxt JS",
+			"Python",
 			"FastAPI",
-			"Firebase",
-			"DevOps"
+			"MongoDB",
+			"Meilisearch",
+			"Redis",
+			"Celery",
+			"Stripe",
+			"Vector Search"
 		]
 	},
 	{
 		"title": "Ufami Group",
-		"category": "_web_mobile_application",
-		"excerpt": "Ecommerce mobile application",
-		"description": "A first Ecommerce mobile application in Ivory Coast with staggered payment",
+		"category": "_mobile_application",
+		"excerpt": "E-commerce mobile app with staggered payment",
+		"description": "First e-commerce mobile application in Ivory Coast with staggered payment. Managed 5,000+ active users and implemented features boosting user payments by 40%. Built with Flutter for cross-platform performance",
 		"link": "https://play.google.com/store/apps/details?id=com.ufami.general&pli=1",
-		"image": "https://www.makifaa.com/images/makifaa.png",
+		"image": "https://www.ufami.com/images/ufami.png",
 		"screenshot": [],
 		"technologies": [
 			"Flutter",
 			"Laravel",
-			"Firebase"
+			"Firebase",
+			"REST API"
 		]
 	},
 	{
 		"title": "Klumer",
 		"category": "_mobile_application",
 		"excerpt": "Event Social Network mobile application",
-		"description": "A social network mobile application to share your events with your friends and buy tickets",
+		"description": "A social network mobile application to share your events with your friends and buy tickets. Developed with Flutter for seamless cross-platform experience",
 		"link": "https://play.google.com/store/apps/details?id=com.eodscom.klumer",
-		"image": "https://www.makifaa.com/images/makifaa.png",
+		"image": "https://www.klumer.com/images/klumer.png",
 		"screenshot": [],
 		"technologies": [
 			"Flutter",
@@ -46,9 +70,9 @@
 		"title": "Awari",
 		"category": "_mobile_application",
 		"excerpt": "Tourism mobile application",
-		"description": "A tourism mobile application to discover and plan your trip in Africa",
+		"description": "A tourism mobile application to discover and plan your trip in Africa. Built with Flutter and Express.js backend for optimal performance",
 		"link": "https://play.google.com/store/apps/details?id=com.awari.assobrydg",
-		"image": "https://www.makifaa.com/images/makifaa.png",
+		"image": "https://www.awari.com/images/awari.png",
 		"screenshot": [],
 		"technologies": [
 			"Flutter",
@@ -62,7 +86,7 @@
 		"excerpt": "CISL Togo School website",
 		"description": "Canadian International School of Lome website to present their courses, their activities",
 		"link": "https://cisl-togo.com/",
-		"image": "https://www.makifaa.com/images/makifaa.png",
+		"image": "https://cisl-togo.com/images/cisl.png",
 		"screenshot": [],
 		"technologies": [
 			"Wordpress"
@@ -72,12 +96,26 @@
 		"title": "IAEC Togo",
 		"category": "_website",
 		"excerpt": "IAEC Togo University website",
-		"description": "Official website of IAEC Togo University to present their courses, their activities  ",
+		"description": "Official website of IAEC Togo University to present their courses, their activities",
 		"link": "https://iaectogo.com/",
-		"image": "https://www.makifaa.com/images/makifaa.png",
+		"image": "https://iaectogo.com/images/iaec.png",
 		"screenshot": [],
 		"technologies": [
 			"Wordpress"
+		]
+	},
+	{
+		"title": "Awards & Recognition",
+		"category": "_achievements",
+		"excerpt": "Professional achievements and awards",
+		"description": "Mandela Washington Fellow 2024 | Code4Her Project Manager | Best Prototype - NocodeHackaton of BRYDG (2021) | Best digital product - Togo Innovation Week",
+		"link": "#",
+		"image": "/awards.png",
+		"screenshot": [],
+		"technologies": [
+			"Leadership",
+			"Innovation",
+			"Community Impact"
 		]
 	}
 ]

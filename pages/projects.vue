@@ -58,9 +58,9 @@ projectsStore.initProjects()
 
 
 useSeoMeta({
-	title: 'Projects',
-	description: 'Amazing projects build with love and passion',
-	keywords: 'projects, web, application, mobile, desktop, makifaa, portfolio, vue, nuxt, javascript, typescript, html, css, scss, sass, tailwindcss, vuetify, bootstrap, nodejs, express, mongodb, mysql, postgresql, graphql, apollo, rest, api, git, github, bitbucket, docker, kubernetes, aws, gcp, azure, digitalocean, heroku, netlify, vercel, cloudflare, nginx, apache, linux, ubuntu, debian, windows, macos, ios, android, flutter, dart, c, c++, c#, java, kotlin, python, php, laravel, symfony, django, nextjs, react, react native, redux, vuex, webpack, babel, eslint, prettier, jest, mocha, chai, jasmine, selenium, puppeteer, cypress, storybook, figma, adobe xd, photoshop, illustrator, indesign, lightroom, after effects, premiere pro, audition, davinci resolve, blender, maya, 3ds max, unity, unreal engine, godot, gimp, inkscape, krita, zbrush, substance painter, substance designer, quixel mixer, quixel bridge, substance alchemist, marmoset toolbag, marvelous designer, gravity sketch, sketchup, autocad, revit, solidworks, fusion 360, rhino, cinema 4d, houdini, arduino, raspberry pi, iot, machine learning, deep learning, artificial intelligence, data science, big data, blockchain, cryptocurrency, bitcoin, ethereum, binance, dogecoin, litecoin, ripple, tron, cardano, polkadot, binance smart chain, solana, eos, tezos, stellar, cosmos, avalanche, hedera hashgraph, elrond, kusama, near, algorand, fantom, terra, avalanche, harmony, flow, chia, iota, neo, waves, zilliqa, polygon, filecoin, monero, dash, aave, uniswap, compound, maker, synthetix, yearn finance, chainlink, sushiswap, 1inch, balancer, curve, ren, kyber network, bancor, loopring, ren, augur, 0x, the graph, audius, enjin,',
+	title: 'Projects & Achievements',
+	description: 'Portfolio of 20+ web applications and 9 mobile apps. Engineering Manager at EdoMatch, Mandela Washington Fellow 2024. Expert in Python, FastAPI, Flutter, and scalable architectures.',
+	keywords: 'EdoMatch, Makifaa, Ufami Group, Engineering Manager, Python, FastAPI, MongoDB, Flutter, Mobile Development, Backend Development, Vector Database, AI, Machine Learning, Mandela Washington Fellow, Software Engineer, Togo, Africa, Stripe Integration, Microservices, Redis, Celery, Meilisearch, Laravel, Firebase, Express.js, REST API, Agile, DevOps, Docker, Kubernetes, AWS',
 })
 
 </script>
