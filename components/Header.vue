@@ -7,7 +7,7 @@
 			</div>
 			<div class="flex items-center">
 				<LineV></LineV>
-				<a href="https://drive.google.com/file/d/14wsGOjBPNMI6GHB7PXNwruZz31lDlWN1/view?usp=sharing" target="_blank"
+				<a href="https://drive.google.com/file/d/1pVaL1HeF5xr-52raFZlCJwz1Zf8VTNYL/view?usp=sharing" target="_blank"
 					class="flex p-3 gap-2 items-center">
 					<i class="ri-download-cloud-fill ri-lg"></i>
 					<span>download-cv</span>
