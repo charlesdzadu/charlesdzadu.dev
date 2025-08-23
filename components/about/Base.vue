@@ -9,7 +9,7 @@
 					<LineV></LineV>
 					<div class="relative w-[20px] h-full m-1 bg-primary-dark">
 						<div 
-							class="absolute bottom-0 left-0 w-full bg-green-light transition-all duration-300 ease-out"
+							class="absolute top-0 left-0 w-full bg-green-light transition-all duration-300 ease-out"
 							:style="{ height: `${scrollProgress}%` }"
 						></div>
 					</div>
