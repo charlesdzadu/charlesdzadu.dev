@@ -12,12 +12,6 @@
 		</SidebarBase>
 		<div class="w-full ">
 			<div class="flex flex-col h-full">
-				<div class="hidden lg:flex justify-start items-center gap-5 pl-2 ">
-					<h2 class="py-3">all</h2>
-					<i class="ri-close-line"></i>
-					<LineV></LineV>
-				</div>
-				<LineH class="hidden lg:flex "></LineH>
 				<div class="p-5  flex lg:hidden">
 					<p>_projects</p>
 				</div>
@@ -32,7 +26,8 @@
 								<span>//{{ project.category }}</span>
 							</div>
 							<div class="rounded-md border border-line mt-3">
-								<div class="h-40 w-full bg-primary-dark rounded-md">
+								<div class="h-40 w-full bg-primary-dark rounded-t-md overflow-hidden">
+									<img :src="project.image" :alt="project.title" class="w-full h-full object-cover">
 								</div>
 								<div class="p-5">
 									<p class="text-gray-500 pb-4">{{ project.description }}</p>
