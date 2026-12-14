@@ -1,27 +1,37 @@
 {
-  "name": "nuxt-app",
+  "name": "dzadu-dev",
   "private": true,
+  "type": "module",
+  "packageManager": "yarn@1.22.22",
+  "engines": { "node": ">=24.15 <25" },
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
-  },
-  "devDependencies": {
-    "@nuxt/devtools": "latest",
-    "@nuxtjs/i18n": "^8.0.0-beta.13",
-    "@nuxtjs/tailwindcss": "^6.8.0",
-    "@types/node": "^18.16.19",
-    "nuxt": "^3.6.5",
-    "nuxt-gtag": "^0.5.7"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "art": "node scripts/artwork.ts",
+    "check": "yarn typecheck && yarn test && yarn build && yarn test:e2e"
   },
   "dependencies": {
-    "@pinia/nuxt": "^0.4.11",
-    "@tailwindcss/forms": "^0.5.4",
-    "highlight.js": "^11.8.0",
-    "pinia": "^2.1.6",
-    "remixicon": "^3.5.0",
-    "three": "^0.157.0"
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@nuxtjs/i18n": "10.8.0",
+    "nuxt": "4.7.1",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.1",
+    "wawoff2": "2.0.1"
   }
 }

@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "work": "Work",
+    "lab": "Lab",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "home": "Home",
+    "skip": "Skip to content",
+    "lang": "Voir en français",
+    "selected": "Selected work",
+    "main": "Main navigation",
+    "location": "Lomé, Togo",
+    "footer": "Selected work"
+  },
+  "home": {
+    "title": "Charles Dzadu · Engineering Manager & Software Engineer",
+    "role": "Engineering manager & software engineer",
+    "description": "I lead engineering at EdoMatch. I built our HR suite from the ground up and still write code alongside the team.",
+    "work": "Explore my work",
+    "ask": "Ask Edith",
+    "art": "See how the sculpture becomes a portrait of Charles Dzadu"
+  },
+  "edith": {
+    "label": "Edith · Scripted preview",
+    "back": "Back to Charles",
+    "select": "Choose a question",
+    "leadership": {
+      "name": "Leadership",
+      "title": "How does Charles lead?",
+      "text": "Charles built EdoMatch HR Suite from scratch. Today he sets the technical direction and writes code with the team. One decision they faced was how to keep the AI assistant within a recruiter’s permissions."
+    },
+    "mobile": {
+      "name": "Mobile",
+      "title": "What has he built for mobile?",
+      "text": "For KORAX, Charles built a way to download films and watch them offline. For La Gourmette, he tackled a different problem, keeping restaurant results up to date as people move around a map."
+    },
+    "ai": {
+      "name": "Applied AI",
+      "title": "How does he use AI?",
+      "text": "At EdoMatch, recruiters can see which details in a CV support a match and which points to check at interview. Charles also works on AI integrations for sales teams at Seel."
+    }
+  },
+  "work": {
+    "product": "Product",
+    "engineering": "Engineering",
+    "role": "My role",
+    "next": "Next project",
+    "choices": "Engineering choices",
+    "visit": "Visit site",
+    "section": "Case study perspectives",
+    "reach": "Contact me",
+    "edo": {
+      "type": "HR software",
+      "example": "An example of the access rules",
+      "scenario": "Imagine a recruiter with permission to view a candidate’s CV but no access to payroll. The assistant can summarize the CV. A request to look up an employee’s salary must be refused, even in the same conversation.",
+      "description": "I built the first version of the suite. Today I lead the engineering team.",
+      "product": "A recruiter can open a CV match, check which experience supports the score and see what still needs to be verified in an interview.",
+      "engineering": "The AI assistant inherits the user’s permissions. If a recruiter cannot perform an action in the suite, the assistant cannot perform it for them. This keeps access rules consistent across both interfaces.",
+      "role": "I decide how recruitment, contracts, attendance and payroll share data while keeping each module independent. I lead the team and contribute code across React, NestJS and PostgreSQL."
+    },
+    "korax": {
+      "type": "Streaming",
+      "description": "I built the web and mobile apps for a platform dedicated to African cinema.",
+      "product": "Viewers can stream a film straight away or download it while they have a connection and watch later, offline.",
+      "engineering": "Streaming can start before the whole film arrives. Offline playback needs a complete local copy. The test I care about is simple. Restart the app without a network and open a downloaded film.",
+      "role": "I built the web and mobile apps from the first version, including the streaming system and the download flow for offline viewing."
+    },
+    "gourmette": {
+      "type": "Maps & search",
+      "description": "I built the mobile and web apps for a restaurant guide in Côte d’Ivoire.",
+      "product": "Diners can look up a restaurant by name, explore a neighbourhood on the map, filter by cuisine and book a table.",
+      "engineering": "Panning the map changes the search area. I optimized the search engine so restaurant results update in real time as people move, zoom and refine their search.",
+      "role": "I worked directly with the client to build both apps. I took responsibility for the map, the search engine and the experience of going from discovery to a booking."
+    }
+  },
+  "lab": {
+    "title": "Lab",
+    "label": "Lab · Independent research",
+    "description": "Can an avatar hold eye contact, react and speak in sync during a live call? I’m exploring that question with Edith.",
+    "proof": "In Proofset, I’m testing how much context an assistant needs to find the right source. The first experiment uses 22 synthetic questions in English and French.",
+    "preview": "Preview Edith",
+    "experiment": "Proofset · Retrieval test",
+    "result": "Keeping just the top search result found the required source for 16 of 22 questions. Filtering by status, language and account plan first found it for all 22.",
+    "limit": "The filtered run retrieved 768 tokens across the test set, down from 1,604 with up to three results. This measures source retrieval on a small synthetic dataset. Generated answers and production costs are separate questions."
+  },
+  "about": {
+    "title": "About Charles",
+    "label": "Lomé, Togo · UTC+0",
+    "description": "I’ve spent nine years building software, the last two working with applied AI. At EdoMatch I lead engineering and build the HR tools our team ships.",
+    "extra": "I also work on AI integrations at Seel. I work in English and French, both as an engineer on a team and as a technical lead.",
+    "cv": "View CV",
+    "cta": "Get in touch"
+  },
+  "contact": {
+    "title": "Let’s talk",
+    "description": "Tell me what you’re building, who’s on the team and which decision you’re facing. English or French is fine."
+  },
+  "error": {
+    "title": "Page not found",
+    "other": "Something went wrong",
+    "back": "Return home"
+  }
+}

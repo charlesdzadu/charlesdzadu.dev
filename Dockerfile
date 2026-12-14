@@ -1,35 +1,14 @@
-# Étape de construction
-FROM node:18 as build
-
+FROM node:24.24.0-bookworm-slim AS builder
 WORKDIR /app
-
-# Copier les fichiers package.json et yarn.lock
+ENV NUXT_TELEMETRY_DISABLED=1
 COPY package.json yarn.lock ./
-
-# Installer les dépendances
-RUN yarn install
-
-
+RUN yarn install --frozen-lockfile --non-interactive
 COPY . .
-
-
 RUN yarn build
 
-
-FROM node:14-alpine
-
+FROM node:24.24.0-bookworm-slim
 WORKDIR /app
-
-
-COPY --from=build /app/.nuxt ./.nuxt
-COPY --from=build /app/.output ./.output
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/package.json ./package.json
-
-
-
-EXPOSE 5001
-
-ENV PORT=5001
-
-CMD ["node", "./.output/server/index.mjs"]
+ENV NODE_ENV=production HOST=0.0.0.0
+COPY --from=builder --chown=node:node /app/.output ./.output
+USER node
+CMD ["node", ".output/server/index.mjs"]

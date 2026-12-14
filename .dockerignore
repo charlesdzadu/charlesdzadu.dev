@@ -1,0 +1,11 @@
+.git
+.nuxt
+.output
+.nitro
+node_modules
+.env*
+*.log
+playwright-report
+test-results
+.DS_Store
+coverage

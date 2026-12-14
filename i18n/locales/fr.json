@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "work": "Projets",
+    "lab": "Labo",
+    "about": "À propos",
+    "contact": "Contact",
+    "menu": "Menu",
+    "home": "Accueil",
+    "skip": "Aller au contenu",
+    "lang": "Switch to English",
+    "selected": "Sélection",
+    "main": "Navigation principale",
+    "location": "Lomé, Togo",
+    "footer": "Sélection de projets"
+  },
+  "home": {
+    "title": "Charles Dzadu · Responsable technique et ingénieur logiciel",
+    "role": "Responsable technique et ingénieur logiciel",
+    "description": "Je dirige l’équipe technique d’EdoMatch. J’ai conçu notre suite RH de zéro et je continue à coder avec l’équipe.",
+    "work": "Voir mes projets",
+    "ask": "Parler à Edith",
+    "art": "Voir la sculpture se transformer en portrait de Charles Dzadu"
+  },
+  "edith": {
+    "label": "Edith · Réponses préparées",
+    "back": "Retour à Charles",
+    "select": "Choisir une question",
+    "leadership": {
+      "name": "Équipe",
+      "title": "Quel est son rôle dans l’équipe ?",
+      "text": "Charles a créé la suite RH d’EdoMatch. Il fixe les orientations techniques et continue à coder avec l’équipe. Ils ont notamment dû décider comment limiter les actions de l’assistant IA aux droits du recruteur."
+    },
+    "mobile": {
+      "name": "Mobile",
+      "title": "Et sur mobile ?",
+      "text": "Pour KORAX, Charles a développé le téléchargement de films et la lecture hors ligne. Pour La Gourmette, il a travaillé sur la mise à jour des résultats quand la carte se déplace."
+    },
+    "ai": {
+      "name": "IA appliquée",
+      "title": "Comment utilise-t-il l’IA ?",
+      "text": "Chez EdoMatch, un recruteur peut vérifier les éléments du CV qui justifient un score et préparer ses questions pour l’entretien. Charles travaille aussi sur l’intégration de l’IA chez Seel."
+    }
+  },
+  "work": {
+    "product": "Produit",
+    "engineering": "Technique",
+    "role": "Mon rôle",
+    "next": "Projet suivant",
+    "choices": "Choix techniques",
+    "visit": "Voir le site",
+    "section": "Angles de l’étude de cas",
+    "reach": "Me contacter",
+    "edo": {
+      "type": "Logiciel RH",
+      "example": "Un exemple de gestion des droits",
+      "scenario": "Imaginons un recruteur autorisé à consulter les CV, sans accès à la paie. L’assistant peut résumer un CV. Si le recruteur demande le salaire d’un employé dans la même conversation, l’assistant doit refuser.",
+      "description": "J’ai développé la première version de la suite. Aujourd’hui, je dirige l’équipe technique.",
+      "product": "Le recruteur peut retrouver les expériences qui justifient le score d’un CV et repérer les points à vérifier en entretien.",
+      "engineering": "L’assistant IA reprend les droits de la personne qui l’utilise. Si une action est interdite à un recruteur dans la suite, elle reste interdite quand il la demande à l’assistant.",
+      "role": "Je définis les limites entre le recrutement, les contrats, les présences et la paie. Je dirige l’équipe et je contribue au code avec React, NestJS et PostgreSQL."
+    },
+    "korax": {
+      "type": "Streaming",
+      "description": "J’ai développé les applications web et mobile d’une plateforme dédiée au cinéma africain.",
+      "product": "Les spectateurs peuvent lancer un film en streaming ou le télécharger tant qu’ils ont du réseau et le regarder plus tard, même sans connexion.",
+      "engineering": "Le streaming peut démarrer avant la fin du transfert. Pour la lecture hors ligne, il faut une copie locale complète. Le test décisif consiste à relancer l’application sans réseau et à ouvrir le film téléchargé.",
+      "role": "J’ai développé les applications web et mobile de zéro, y compris le système de streaming et le téléchargement des films pour la lecture hors ligne."
+    },
+    "gourmette": {
+      "type": "Carte et recherche",
+      "description": "J’ai développé les applications web et mobile d’un guide de restaurants en Côte d’Ivoire.",
+      "product": "On peut chercher un restaurant par son nom, explorer un quartier sur la carte, filtrer par type de cuisine et réserver une table.",
+      "engineering": "Quand la carte se déplace, la zone de recherche change. J’ai optimisé le moteur pour actualiser les résultats en temps réel pendant les déplacements et les changements de zoom.",
+      "role": "J’ai travaillé directement avec le client pour créer les deux applications. Je me suis occupé de la carte, du moteur de recherche et du parcours de réservation."
+    }
+  },
+  "lab": {
+    "title": "Labo",
+    "label": "Labo · Recherche personnelle",
+    "description": "Comment un avatar peut-il soutenir le regard, réagir et parler en rythme pendant un appel vidéo ? C’est la question que j’explore avec Edith.",
+    "proof": "Avec Proofset, je mesure la quantité de contexte nécessaire pour retrouver la bonne source. La première expérience porte sur 22 questions fictives en français et en anglais.",
+    "preview": "Découvrir Edith",
+    "experiment": "Proofset · Test de recherche",
+    "result": "En gardant le premier résultat, on retrouve la bonne source pour 16 questions sur 22. En filtrant d’abord par statut, langue et abonnement, on la retrouve pour les 22 questions.",
+    "limit": "Sur ce jeu de test, le volume de texte récupéré passe de 1 604 tokens pour trois résultats au maximum à 768 après filtrage. Cette expérience sur des données fictives ne mesure ni la qualité des réponses générées ni les coûts en production."
+  },
+  "about": {
+    "title": "Mon parcours",
+    "label": "Lomé, Togo · UTC+0",
+    "description": "Je développe des logiciels depuis neuf ans et je travaille sur l’IA appliquée depuis deux ans. Chez EdoMatch, je dirige l’équipe technique et je développe nos outils RH.",
+    "extra": "Chez Seel, je participe à l’intégration de l’IA. Je travaille en anglais et en français, comme ingénieur au sein d’une équipe ou comme responsable technique.",
+    "cv": "Voir mon CV",
+    "cta": "Me contacter"
+  },
+  "contact": {
+    "title": "Parlons-nous",
+    "description": "Décris-moi le produit, l’équipe et la prochaine décision technique à prendre. Tu peux m’écrire en français ou en anglais."
+  },
+  "error": {
+    "title": "Page introuvable",
+    "other": "Une erreur est survenue",
+    "back": "Retour à l’accueil"
+  }
+}

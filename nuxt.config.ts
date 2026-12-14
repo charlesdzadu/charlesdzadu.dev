@@ -1,57 +1,39 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import { redirects, routes, origin } from './shared/site'
+
 export default defineNuxtConfig({
-	app: {
-		head: {
-			htmlAttrs: {
-				lang: 'fr'
-			},
-			charset: 'utf-8',
-			titleTemplate: '%s - Charles DZADU',
-
-			viewport: 'width=device-width, initial-scale=1',
-			link: [
-				{ rel: 'canonical', href: 'https://dzadu.dev/' },
-				{ rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-				{ rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-				{ rel: 'apple-touche-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-				{ rel: 'manifest', href: '/site.webmanifest' },
-				{ rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#c07313' },
-
-			],
-			meta: [
-				{ name: 'msapplication-TileColor', content: '#ffffff' },
-				{ name: 'theme-color', content: '#ffffff' },
-			],
-			script: [
-
-
-			],
-
-
-		}
-
-	},
-	devtools: {
-		enabled: true,
-		timeline: {
-			enabled: true,
-		}
-	},
-	modules: [
-		'@nuxtjs/tailwindcss',
-		'@nuxtjs/i18n',
-		'nuxt-gtag',
-		'@pinia/nuxt',
-	],
-	gtag: {
-		id: process.env.GTAG_ID,
-	},
-
-	i18n: {
-		vueI18n: './i18n.config.ts'
-	},
-	plugins: [
-		{ src: '~/plugins/remixicon', mode: 'client' },
-	],
-
+  compatibilityDate: '2026-10-01',
+  devtools: { enabled: false },
+  modules: ['@nuxtjs/i18n'],
+  css: ['~/assets/css/main.css'],
+  typescript: { strict: true },
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+      meta: [{ name: 'theme-color', content: '#f5f2eb' }],
+    },
+  },
+  i18n: {
+    baseUrl: origin,
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en', file: 'en.json' },
+      { code: 'fr', language: 'fr', file: 'fr.json' },
+    ],
+  },
+  nitro: {
+    preset: 'node-server',
+    compressPublicAssets: { gzip: true, brotli: true },
+    prerender: { routes: [...routes, '/sitemap.xml'], crawlLinks: false, failOnError: true },
+  },
+  routeRules: {
+    ...Object.fromEntries(
+      Object.entries(redirects).map(([from, to]) => [from, { redirect: { to, statusCode: 301 } }]),
+    ),
+    '/images/**': { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } },
+  },
 })
