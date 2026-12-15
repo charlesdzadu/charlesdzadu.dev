@@ -95,7 +95,6 @@ useHead({
         <NuxtLink :to="link('/work/' + active.project.slug) + active.section"
           >{{ active.project.name }} <Arrow
         /></NuxtLink>
-        <NuxtLink :to="link('/')" class="quiet"><Arrow direction="back" />{{ t('edith.back') }}</NuxtLink>
       </div>
     </section>
     <div ref="stage" class="art" @click.capture="rememberTrigger">

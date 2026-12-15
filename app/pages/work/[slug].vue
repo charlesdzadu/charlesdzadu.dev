@@ -66,9 +66,6 @@ usePortfolioPage(() => item.value.id)
           >{{ t('work.visit') }} <Arrow direction="external"
         /></a>
         <NuxtLink v-if="section === 2" :to="link('/contact')" class="quiet">{{ t('work.reach') }}</NuxtLink>
-        <NuxtLink v-else :to="link('/')" class="quiet"
-          ><Arrow direction="back" />{{ t('nav.home') }}</NuxtLink
-        >
       </div>
     </div>
     <div class="art">

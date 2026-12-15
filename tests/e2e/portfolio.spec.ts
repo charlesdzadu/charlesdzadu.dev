@@ -18,6 +18,16 @@ for (const path of routes) {
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator('html')).toHaveAttribute('lang', path.startsWith('/fr') ? 'fr' : 'en')
     await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('body')).not.toContainText(/Lomé|UTC\+0/)
+    await expect(page.locator('.tools .arrow.back')).toHaveCount(0)
+    const home = path.startsWith('/fr') ? '/fr' : '/'
+    const back = page.locator('header .home-link')
+    if (path === home) {
+      await expect(back).toHaveCount(0)
+    } else {
+      await expect(back).toHaveAttribute('href', home)
+      await expect(back).toHaveText(home === '/fr' ? 'Accueil' : 'Home')
+    }
     await expect(page.locator('[rel="canonical"]')).toHaveAttribute('href', origin + path)
     await expect(page.locator('[rel="alternate"][hreflang]')).toHaveCount(3)
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -30,6 +40,7 @@ for (const path of routes) {
       await page.setViewportSize({ width, height: width < 400 ? 760 : 900 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
       await expect(page.locator('h1')).toBeVisible()
+      if (path !== home) await expect(back).toBeInViewport()
     }
     const audit = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -38,6 +49,22 @@ for (const path of routes) {
     expect(errors).toEqual([])
   })
 }
+
+test('the header returns to the localized homepage from a case study and Edith', async ({ page }) => {
+  const back = page.locator('header .home-link')
+  await page.goto(workPath + '#role')
+  await back.click()
+  await expect(page).toHaveURL('/')
+  await expect(back).toHaveCount(0)
+
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto('/fr#edith-mobile')
+  await expect(back).toHaveText('Accueil')
+  await back.click()
+  await expect(page).toHaveURL('/fr')
+  await expect(back).toHaveCount(0)
+  await expect(page.locator('.voice').first()).toBeFocused()
+})
 
 test('deep links, history, language and next project', async ({ page }) => {
   await page.goto('/')

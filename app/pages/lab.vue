@@ -16,7 +16,6 @@ usePortfolioPage('lab')
       </details>
       <div class="tools">
         <NuxtLink :to="link('/') + '#edith'" class="voice"><VoiceMark />{{ t('lab.preview') }}</NuxtLink>
-        <NuxtLink :to="link('/')" class="quiet"><Arrow direction="back" />{{ t('nav.home') }}</NuxtLink>
       </div>
     </section>
     <div class="art">

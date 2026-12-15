@@ -158,11 +158,21 @@ h1 span {
 .wordmark span {
   transform: scale(1.14);
 }
-.location {
-  font-size: 0.925em;
-  color: var(--quiet);
+.home-link {
+  --space: clamp(0.75rem, 1.6vw, 1.5rem);
+  position: relative;
+  margin-left: var(--space);
+  padding-left: var(--space);
+}
+.home-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 1em;
+  border-left: 1px solid var(--hair);
 }
 .navigation {
+  margin-left: auto;
   gap: clamp(0.75rem, 1.9vw, 2rem);
 }
 .masthead nav {
@@ -504,9 +514,6 @@ h1 em {
   }
 }
 @media (max-width: 56rem) {
-  .location {
-    display: none;
-  }
   .actions,
   .tools {
     gap: 0.3rem 0.95rem;

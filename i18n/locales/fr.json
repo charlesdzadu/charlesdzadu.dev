@@ -10,7 +10,6 @@
     "lang": "Switch to English",
     "selected": "Sélection",
     "main": "Navigation principale",
-    "location": "Lomé, Togo",
     "footer": "Sélection de projets"
   },
   "home": {
@@ -86,7 +85,6 @@
   },
   "about": {
     "title": "Mon parcours",
-    "label": "Lomé, Togo · UTC+0",
     "description": "Je développe des logiciels depuis neuf ans et je travaille sur l’IA appliquée depuis deux ans. Chez EdoMatch, je dirige l’équipe technique et je développe nos outils RH.",
     "extra": "Chez Seel, je participe à l’intégration de l’IA. Je travaille en anglais et en français, comme ingénieur au sein d’une équipe ou comme responsable technique.",
     "cv": "Voir mon CV",

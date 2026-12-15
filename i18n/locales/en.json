@@ -10,7 +10,6 @@
     "lang": "Voir en français",
     "selected": "Selected work",
     "main": "Main navigation",
-    "location": "Lomé, Togo",
     "footer": "Selected work"
   },
   "home": {
@@ -86,7 +85,6 @@
   },
   "about": {
     "title": "About Charles",
-    "label": "Lomé, Togo · UTC+0",
     "description": "I’ve spent nine years building software, the last two working with applied AI. At EdoMatch I lead engineering and build the HR tools our team ships.",
     "extra": "I also work on AI integrations at Seel. I work in English and French, both as an engineer on a team and as a technical lead.",
     "cv": "View CV",

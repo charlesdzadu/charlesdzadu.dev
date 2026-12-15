@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { projects, localPath } from '#shared/site'
+import { projects, localPath, topics } from '#shared/site'
 const { t, link, locale } = usePortfolio()
 const route = useRoute()
 const { fragment } = useFragment()
 const other = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
-const alternate = computed(
-  () => localPath(route.path.replace(/^\/fr(?=\/|$)/, '') || '/', other.value) + fragment.value,
-)
+const path = computed(() => route.path.replace(/^\/fr(?=\/|$)/, '') || '/')
+const alternate = computed(() => localPath(path.value, other.value) + fragment.value)
+const showHome = computed(() => path.value !== '/' || topics.some((topic) => topic.hash === fragment.value))
 const menu = ref<HTMLDetailsElement>()
 function close(returnFocus = false) {
   if (!menu.value?.open) return
@@ -43,7 +43,9 @@ watch(
       <NuxtLink :to="link('/')" class="wordmark" :aria-label="'dzadu.dev · ' + t('nav.home')"
         >dzadu<span>.</span></NuxtLink
       >
-      <span class="location">{{ t('nav.location') }} &nbsp; / &nbsp; UTC+0</span>
+      <NuxtLink v-if="showHome" class="home-link" :to="link('/')" :aria-current="undefined">
+        <Arrow direction="back" />{{ t('nav.home') }}
+      </NuxtLink>
       <div class="navigation">
         <SiteLinks class="desktop-links" />
         <NuxtLink
