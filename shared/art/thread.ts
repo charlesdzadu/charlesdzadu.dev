@@ -7,11 +7,18 @@ export function ease(start: number, end: number, value: number) {
 
 // Project the rings of a twisted tube. A staggered sweep draws them toward
 // the curves of the portrait as the two layers trade opacity.
-export function drawThread(ctx: CanvasRenderingContext2D, w: number, h: number, rotation: number, t: number) {
+export function drawThread(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  rotation: number,
+  t: number,
+  miniature = false,
+) {
   const ink = '#222a25'
   const unit = min(w * 0.94, h) * 0.84,
     side = min(w, h)
-  const loops = min(156, max(78, Math.round(unit * 0.32)))
+  const loops = miniature ? 47 : min(156, max(78, Math.round(unit * 0.32)))
   const phi = -0.41 + rotation * 0.07,
     cp = cos(phi),
     sp = sin(phi)
@@ -43,7 +50,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, w: number, h: number, 
     const twist = turn + fraction * 0.94
     const helix = 0.292 + 0.036 * cos(3 * u - 0.45)
     const edge = j === Math.floor(loops * 0.22)
-    ctx.lineWidth = (edge ? 1.55 : 1.01) - 0.32 * lift
+    ctx.lineWidth = miniature ? (edge ? 1.15 : 0.55) : (edge ? 1.55 : 1.01) - 0.32 * lift
     ctx.strokeStyle = edge ? '#974422' : ink
     ctx.globalAlpha = out * (edge ? 1 : 0.97 - 0.3 * lift)
     ctx.beginPath()

@@ -1,11 +1,18 @@
 export const origin = 'https://dzadu.dev'
 export const languages = ['en', 'fr'] as const
 export type Language = (typeof languages)[number]
+export const contactViews = ['email', 'name', 'role', 'socials', 'website'] as const
+export type ContactView = (typeof contactViews)[number]
 
 export const contact = {
   email: 'charles@dzadu.dev',
+  first: 'Charles',
+  last: 'Dzadu',
+  handle: '@CharlesDzadu',
+  website: 'dzadu.dev',
   github: 'https://github.com/charlesdzadu',
   linkedin: 'https://www.linkedin.com/in/charlesdzadu/',
+  twitter: 'https://x.com/CharlesDzadu',
   cv: 'https://drive.google.com/file/d/1pVaL1HeF5xr-52raFZlCJwz1Zf8VTNYL/view?usp=sharing',
 }
 

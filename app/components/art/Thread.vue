@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { drawThread, ease } from '#shared/art/thread'
-const props = defineProps<{ portrait?: boolean }>()
+const props = defineProps<{ portrait?: boolean; miniature?: boolean }>()
 const requested = ref(!!props.portrait)
 const image = ref<HTMLImageElement>()
 const available = ref(false)
@@ -32,7 +32,7 @@ const { canvas, running } = useArtwork(
   () => (props.portrait && available.value ? 1 : 0),
   1550,
   (ctx, w, h, rotation, phase) => {
-    drawThread(ctx, w, h, rotation, phase)
+    drawThread(ctx, w, h, rotation, phase, props.miniature)
     if (image.value) image.value.style.opacity = String(ease(0.38, 0.94, phase))
   },
 )
@@ -44,8 +44,8 @@ const { canvas, running } = useArtwork(
     class="still"
     src="/images/sculpture.webp"
     srcset="/images/sculpture-small.webp 490w, /images/sculpture.webp 900w"
-    sizes="(max-width: 688px) 90vw, 47vw"
-    fetchpriority="high"
+    :sizes="miniature ? '100px' : '(max-width: 688px) 90vw, 47vw'"
+    :fetchpriority="miniature ? 'auto' : 'high'"
     width="900"
     height="900"
   />

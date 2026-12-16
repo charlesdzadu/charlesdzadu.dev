@@ -37,7 +37,7 @@ useHead({
         name: 'Charles Dzadu',
         jobTitle: 'Engineering Manager',
         url: 'https://dzadu.dev/',
-        sameAs: [contact.github, contact.linkedin],
+        sameAs: [contact.github, contact.linkedin, contact.twitter],
         worksFor: { '@type': 'Organization', name: 'EdoMatch' },
       }),
     },

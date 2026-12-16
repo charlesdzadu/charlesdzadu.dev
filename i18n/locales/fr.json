@@ -91,8 +91,35 @@
     "cta": "Me contacter"
   },
   "contact": {
-    "title": "Parlons-nous",
-    "description": "Décris-moi le produit, l’équipe et la prochaine décision technique à prendre. Tu peux m’écrire en français ou en anglais."
+    "title": "Contact",
+    "position": "Responsable technique et ingénieur logiciel",
+    "description": "Écrivez à Charles Dzadu, responsable technique et ingénieur logiciel, ou retrouvez-le sur LinkedIn, GitHub et X.",
+    "first": "Prénom",
+    "last": "Nom",
+    "dayJob": "Métier",
+    "role": "Développeur",
+    "handle": "Identifiant",
+    "website": "Site web",
+    "visit": "Voir le site",
+    "switcher": "Coordonnées",
+    "send": "Écrire à Charles Dzadu",
+    "copyDone": "Copié",
+    "manual": "Sélectionner et copier",
+    "close": "Fermer",
+    "views": {
+      "email": "E-mail",
+      "name": "Nom",
+      "role": "Métier",
+      "socials": "Réseaux",
+      "website": "Site"
+    },
+    "copy": {
+      "email": "Copier l’adresse",
+      "name": "Copier le nom",
+      "role": "Copier le métier",
+      "socials": "Copier le pseudo",
+      "website": "Copier le site"
+    }
   },
   "error": {
     "title": "Page introuvable",

@@ -91,8 +91,35 @@
     "cta": "Get in touch"
   },
   "contact": {
-    "title": "Let’s talk",
-    "description": "Tell me what you’re building, who’s on the team and which decision you’re facing. English or French is fine."
+    "title": "Contact",
+    "position": "Engineering Manager & Software Engineer",
+    "description": "Email Charles Dzadu, Engineering Manager and Software Engineer, or find him on LinkedIn, GitHub and X.",
+    "first": "First name",
+    "last": "Last name",
+    "dayJob": "Day job",
+    "role": "Developer",
+    "handle": "Social handle",
+    "website": "Website",
+    "visit": "Visit website",
+    "switcher": "Contact views",
+    "send": "Email Charles Dzadu",
+    "copyDone": "Copied",
+    "manual": "Select and copy",
+    "close": "Close",
+    "views": {
+      "email": "Email",
+      "name": "Name",
+      "role": "Role",
+      "socials": "Socials",
+      "website": "Website"
+    },
+    "copy": {
+      "email": "Copy email",
+      "name": "Copy name",
+      "role": "Copy role",
+      "socials": "Copy handle",
+      "website": "Copy website"
+    }
   },
   "error": {
     "title": "Page not found",

@@ -2,7 +2,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
 import woff2 from 'wawoff2'
-import { languages, pages, projects } from '../shared/site.ts'
+import { contact, languages, pages, projects } from '../shared/site.ts'
 import { drawThread } from '../shared/art/thread.ts'
 import { drawProject } from '../shared/art/project.ts'
 
@@ -66,6 +66,49 @@ for (const lang of languages) {
     ctx.beginPath()
     ctx.arc(58 + ctx.measureText('dzadu').width + 6, 78, 5, 0, 2 * Math.PI)
     ctx.fill()
+    if (id === 'contact') {
+      // Link previews have a fixed 1200 × 630 canvas and no interactive controls.
+      const labels = text.contact
+      ctx.save()
+      ctx.translate(993, 24)
+      ctx.scale(1.6, 1.6)
+      drawThread(ctx, 92, 92, 0, 0, true)
+      ctx.restore()
+      ctx.fillStyle = ink
+      ctx.font = '25px "DM Sans"'
+      ctx.fillText(labels.position, 60, 130)
+      const pieces = [
+        [contact.first.toLowerCase(), labels.first, ink],
+        ['@', '', terra],
+        [contact.last.toLowerCase(), labels.last, ink],
+        ['.dev', labels.dayJob, ink],
+      ]
+      const groups = pieces.map(([word, label, color], i) => {
+        const font = i === 2 ? '146px "Instrument Italic"' : '146px "Instrument Serif"'
+        ctx.font = font
+        return { word, label, color, font, width: ctx.measureText(word).width }
+      })
+      let x = (canvas.width - groups.reduce((sum, p) => sum + p.width, 0)) / 2
+      for (const { word, label, color, font, width } of groups) {
+        if (label) {
+          ctx.fillStyle = terra
+          ctx.font = '21px "DM Sans"'
+          ctx.fillText(label.toUpperCase(), x + (width - ctx.measureText(label.toUpperCase()).width) / 2, 240)
+          ctx.fillRect(x + 8, 262, width - 16, 1)
+        }
+        ctx.fillStyle = color
+        ctx.font = font
+        ctx.fillText(word, x, 407)
+        x += width
+      }
+      ctx.font = '29px "DM Sans"'
+      ctx.fillStyle = ink
+      ctx.fillText(contact.handle, 60, 564)
+      const profiles = 'LinkedIn   /   GitHub   /   X'
+      ctx.fillText(profiles, 1140 - ctx.measureText(profiles).width, 564)
+      await writeFile(target + 'share/contact-' + lang + '.jpg', await canvas.encode('jpeg', 90))
+      continue
+    }
     const index = projects.findIndex((p) => p.id === id)
     const project = projects[index]
     const title =
