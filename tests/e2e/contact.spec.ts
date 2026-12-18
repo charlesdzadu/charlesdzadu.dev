@@ -25,26 +25,34 @@ for (const french of [false, true]) {
     })
     await page.goto(base)
     await page.evaluate(() => document.fonts.ready)
-    const card = page.locator('.contact-card')
+    const content = page.locator('.contact-page')
+    await expect(content.getByRole('heading', { level: 1 })).toHaveText('Contact · Charles Dzadu')
+    await expect(content.locator('.contact-card, .card-heading')).toHaveCount(0)
+    await expect(content).toHaveCSS('box-shadow', 'none')
+    await expect(content).toHaveCSS('border-top-width', '0px')
+    await expect(content).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(content.locator('.annotation')).toHaveText(
+      french ? ['Prénom', 'Nom', 'Métier'] : ['First name', 'Last name', 'Day job'],
+    )
     for (const [mode, value] of Object.entries(values)) {
-      const button = card.locator('[data-view="' + mode + '"]')
+      const button = content.locator('[data-view="' + mode + '"]')
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(page).toHaveURL(base + (mode === 'email' ? '' : '#' + mode))
-      const text = await card.locator('[data-piece]').allTextContents()
+      const text = await content.locator('[data-piece]').allTextContents()
       expect(text.join(mode === 'name' ? ' ' : '')).toBe(value)
-      await card.locator('.copy-value').click()
+      await content.locator('.copy-value').click()
       await expect(page.locator('body')).toHaveAttribute('data-copied', value)
-      await expect(card.getByRole('status')).toHaveText(french ? 'Copié' : 'Copied')
+      await expect(content.getByRole('status')).toHaveText(french ? 'Copié' : 'Copied')
       if (mode === 'socials' || mode === 'email') {
-        const links = await card
+        const links = await content
           .locator('.social-links a')
           .evaluateAll((links) => links.map((a) => a.getAttribute('href')))
         expect(links).toEqual(profiles)
       }
       for (const width of [1440, 768, 390, 320]) {
         await page.setViewportSize({ width, height: width > 600 ? 900 : 760 })
-        const valid = await card.evaluate((el) => {
+        const valid = await content.evaluate((el) => {
           const box = el.getBoundingClientRect()
           const items = Array.from(el.querySelectorAll('[data-piece],.annotation,a,button'))
           return items.every((node) => {
@@ -55,7 +63,7 @@ for (const french of [false, true]) {
         expect(valid, mode + ' at ' + width).toBe(true)
       }
     }
-    await expect(card.locator('.destinations a')).toHaveAttribute('href', origin)
+    await expect(content.locator('.destinations a')).toHaveAttribute('href', origin)
   })
 }
 
@@ -109,17 +117,17 @@ test('the @ travels to the front and an interrupted transition settles cleanly',
   await expect(page.locator('.mail')).toHaveAttribute('href', 'mailto:' + contact.email)
 })
 
-test('the card works without JavaScript', async ({ browser, baseURL }) => {
+test('contact links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
   await page.goto('/contact')
   await expect(page.locator('.mail')).toHaveAttribute('href', 'mailto:' + contact.email)
   await expect(page.locator('.domain')).toBeVisible()
   await expect(page.locator('.social-links a')).toHaveCount(3)
-  await expect(page.locator('.card-controls')).toHaveCount(0)
+  await expect(page.locator('.contact-controls')).toHaveCount(0)
   await page.close()
 })
 
-test('each card view remains accessible with motion reduced', async ({ page }) => {
+test('each contact view remains accessible with motion reduced', async ({ page }) => {
   await page.goto('/fr/contact')
   for (const mode of ['name', 'role', 'socials', 'website']) {
     await page.locator('[data-view="' + mode + '"]').click()
@@ -128,7 +136,7 @@ test('each card view remains accessible with motion reduced', async ({ page }) =
       await page.locator('.lettering').evaluate((el) => el.getAnimations({ subtree: true }).length),
     ).toBe(0)
     const result = await new AxeBuilder({ page })
-      .include('.contact-card')
+      .include('.contact-page')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze()
     expect(result.violations.map((v) => v.id)).toEqual([])

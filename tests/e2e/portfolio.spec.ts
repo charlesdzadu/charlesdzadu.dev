@@ -11,10 +11,17 @@ for (const path of routes) {
     })
     const response = await page.goto(path)
     expect(response?.status()).toBe(200)
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('canvas')
-      return canvas && canvas.width !== 300
-    })
+    if (path.endsWith('/contact')) {
+      await expect(page.locator('.contact-controls')).toBeVisible()
+      await expect(page.locator('main .art, main canvas, main .wordmark')).toHaveCount(0)
+    } else {
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('canvas')
+        return canvas && canvas.width !== 300
+      })
+      await expect(page.locator('.art a')).toBeVisible()
+      await expect(page.locator('canvas')).toBeVisible()
+    }
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator('html')).toHaveAttribute('lang', path.startsWith('/fr') ? 'fr' : 'en')
     await expect(page.locator('h1')).toHaveCount(1)
@@ -34,8 +41,6 @@ for (const path of routes) {
       'content',
       /^https:\/\/dzadu\.dev\/images\/share\/.+\.jpg$/,
     )
-    await expect(page.locator('.art a')).toBeVisible()
-    await expect(page.locator('canvas')).toBeVisible()
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: width < 400 ? 760 : 900 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
