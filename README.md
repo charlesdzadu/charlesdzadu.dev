@@ -25,7 +25,8 @@ docker compose up --build
 - `i18n/locales/{en,fr}.json` hold the visible text and descriptions. Keep both files in sync. Use confirmed outcomes for client work. The access example is illustrative. The Proofset figures refer to synthetic retrieval examples.
 - `app/assets/css/main.css` defines the Signature design. The locally packaged fonts have licence notices under `public/fonts`.
 - `shared/art/` contains the geometry for the sculpture and project illustrations. The browser draws them on demand. Run `yarn art` to regenerate the tracked fallback images, touch icon and localized social cards after changing the drawings or social copy.
-- `public/images/charles-*.webp` are the approved Fil continu portrait at three widths. Keep those files when regenerating the illustrations.
+- On the homepage, pull a thread to control the portrait. A click or Enter opens Edith and Escape returns home. The same 3,601 paths form the sculpture and the face. The four expression controls simulate movement locally. Reduced motion disables automatic movement.
+- `public/art/fil-vivant.v1.json` stores the curve data and the mobile and desktop mappings. Bump the filename and its references when changing the data, since the version is cached as immutable. The browser loads it after mounting. Run `node scripts/thread-poster.mjs` to rebuild just the static portrait from those curves.
 
 ## Verification
 

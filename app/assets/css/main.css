@@ -468,15 +468,116 @@ h1 em {
   pointer-events: none;
   user-select: none;
 }
-.art .portrait {
-  opacity: 0;
-  mask-image: radial-gradient(ellipse closest-side, black 85%, transparent 101%);
+.art:has(.fil-link) {
+  container-type: size;
 }
-.art .portrait.fallback {
-  opacity: 1;
+.art .fil-link {
+  container-type: size;
+  height: calc(100% - 44px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
-.art .portrait.failed {
-  display: none;
+.art .fil-link > * {
+  margin: auto;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  color: var(--ink);
+  background: var(--paper);
+}
+.fil-link canvas:not(.painted) {
+  visibility: hidden;
+}
+.fil-link .painted.tactile {
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.fil-link [data-held] {
+  cursor: grabbing;
+}
+.fil-tools,
+.fil-sample,
+.fil-modes,
+.fil-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 1.3vw, 1.3rem);
+}
+.fil-tools {
+  position: absolute;
+  inset: auto 0 max(0px, calc(50cqh - 50cqw - 24px));
+  height: 44px;
+  color: var(--quiet);
+  font: 500 clamp(.8125rem,1.07vw,1rem)/1.25 var(--sans);
+}
+.fil-tools button {
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fil-tools button:hover,
+.fil-tools button[aria-pressed=true],
+.fil-sample svg,
+.fil-hint svg {
+  color: var(--terra);
+}
+.fil-tools button[aria-pressed=true] {
+  text-decoration: underline;
+  text-underline-offset: .36em;
+}
+.fil-tools button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+.fil-tools .fil-pause {
+  position: relative;
+}
+.fil-legend + .fil-pause::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: var(--hair);
+}
+.fil-sample {
+  font: 500 clamp(.6875rem, .95vw, .8125rem)/1.2 var(--mono);
+}
+.fil-sample svg {
+  width: clamp(3.5rem, 6vw, 5.5rem);
+  height: 34px;
+}
+.fil-sample.over,
+.art:has([data-held]) .fil-sample.over + .fil-modes {
+  display:none;
+}
+.art:has([data-held]) .fil-sample.over {
+  display:flex;
+}
+@media (max-width: 43rem) {
+  /* Reserve the same drawing area as the accompanying copy changes. */
+  .spread:has(.fil-link) {
+    justify-content: flex-start;
+  }
+  .spread:has(.fil-link) .copy {
+    margin-block: auto;
+  }
+  .spread .art:has(.fil-link) {
+    flex: none;
+    height: clamp(15.75rem, min(90vw, 41svh), 25rem);
+  }
+  .fil-modes, .fil-tools { gap: .4rem; }
 }
 .work .art {
   min-height: 0;

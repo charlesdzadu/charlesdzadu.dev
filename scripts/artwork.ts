@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
 import woff2 from 'wawoff2'
 import { contact, languages, pages, projects } from '../shared/site.ts'
+import './thread-poster.mjs'
 import { drawThread } from '../shared/art/thread.ts'
 import { drawProject } from '../shared/art/project.ts'
 
@@ -27,7 +28,7 @@ function artwork(w: number, h: number, index = -1, dpr = 2) {
   ctx.scale(dpr, dpr)
   ctx.fillStyle = index < 0 ? paper : fill
   ctx.fillRect(0, 0, w, h)
-  if (index < 0) drawThread(ctx, w, h, 0, 0)
+  if (index < 0) drawThread(ctx, w, h)
   else drawProject(ctx, w, h, index, 0, 0)
   return canvas
 }
@@ -72,7 +73,7 @@ for (const lang of languages) {
       ctx.save()
       ctx.translate(993, 24)
       ctx.scale(1.6, 1.6)
-      drawThread(ctx, 92, 92, 0, 0, true)
+      drawThread(ctx, 92, 92, true)
       ctx.restore()
       ctx.fillStyle = ink
       ctx.font = '25px "DM Sans"'

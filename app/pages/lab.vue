@@ -19,7 +19,7 @@ usePortfolioPage('lab')
       </div>
     </section>
     <div class="art">
-      <NuxtLink :to="link('/') + '#edith'" :aria-label="t('home.ask')"><ArtThread /></NuxtLink>
+      <ArtThread />
     </div>
   </div>
 </template>

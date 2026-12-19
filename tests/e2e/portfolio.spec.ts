@@ -100,13 +100,13 @@ test('deep links, history, language and next project', async ({ page }) => {
 test('Edith opens by keyboard, changes topic and restores focus', async ({ page }) => {
   await page.goto('/')
   await page.locator('.voice').first().press('Enter')
-  await expect(page.locator('.portrait')).toHaveCSS('opacity', '1')
+  await expect(page.locator('canvas')).toHaveAttribute('data-progress', '1000')
   await expect(page.locator('h1')).toBeFocused()
   await page.locator('.lenses a').nth(1).click()
   await expect(page.locator('.prose')).toContainText('KORAX')
   await page.keyboard.press('Escape')
   await expect(page.locator('.voice').first()).toBeFocused()
-  await expect(page.locator('.portrait')).toHaveCSS('opacity', '0')
+  await expect(page.locator('canvas')).toHaveAttribute('data-progress', '0')
   await page.locator('.art a').click()
   await page.locator('.lenses a').last().click()
   await page.locator('.language').click()
@@ -115,29 +115,12 @@ test('Edith opens by keyboard, changes topic and restores focus', async ({ page 
   await expect(page).toHaveURL('/fr' + workPath + '#engineering')
 })
 
-test('motion reverses without restarting and leaves a still frame', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  await page.locator('.art a').click()
-  await page.waitForFunction(() => {
-    const n = document.querySelector<HTMLImageElement>('.portrait')
-    return n && Number(n.style.opacity) > 0.05 && Number(n.style.opacity) < 0.95
-  })
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.portrait')).toHaveCSS('opacity', '0')
-  const snapshot = () =>
-    page.locator('canvas').evaluate((el) => (el as HTMLCanvasElement).toDataURL().slice(-500))
-  await page.waitForTimeout(1700)
-  const before = await snapshot()
-  await page.waitForTimeout(140)
-  expect(await snapshot()).toBe(before)
-})
-
-test('a missing portrait does not block an answer or case study', async ({ page }) => {
-  await page.route('**/images/charles-*.webp', (r) => r.abort())
+test('a missing thread drawing does not block an answer or case study', async ({ page }) => {
+  await page.route('**/art/fil-vivant.*.json', (r) => r.abort())
   await page.goto('/#edith-mobile')
   await expect(page.locator('.prose')).toContainText('KORAX')
-  await expect(page.locator('.portrait')).toBeHidden()
+  await expect(page.locator('.art img')).toHaveAttribute('src', '/images/fil-portrait.webp')
+  await expect(page.locator('.art canvas')).toBeHidden()
   await page.locator('.tools a').first().click()
   await expect(page).toHaveURL('/work/korax#engineering')
 })

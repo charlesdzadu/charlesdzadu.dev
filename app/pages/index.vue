@@ -9,11 +9,8 @@ const router = useRouter()
 const ask = ref<HTMLAnchorElement>()
 const heading = ref<HTMLElement>()
 const stage = ref<HTMLElement>()
-let returnToArt = false
+const returnToArt = ref(false)
 
-function rememberTrigger(event: MouseEvent) {
-  returnToArt = (event.target as Element).closest('.art') !== null
-}
 function escape(event: KeyboardEvent) {
   if (event.key === 'Escape' && active.value && !event.defaultPrevented) router.push(link('/'))
 }
@@ -22,7 +19,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', escape))
 watch(
   portrait,
   (opened) => {
-    const target = opened ? heading.value : returnToArt ? stage.value?.querySelector('a') : ask.value
+    const target = opened ? heading.value : returnToArt.value ? stage.value?.querySelector('a') : ask.value
     target?.focus({ preventScroll: true })
   },
   { flush: 'post' },
@@ -60,7 +57,7 @@ useHead({
             ref="ask"
             class="voice"
             :href="href || undefined"
-            @click.capture="rememberTrigger"
+            @click.capture="returnToArt = false"
             @click="navigate"
             ><VoiceMark />{{ t('home.ask') }}</a
           >
@@ -97,14 +94,8 @@ useHead({
         /></NuxtLink>
       </div>
     </section>
-    <div ref="stage" class="art" @click.capture="rememberTrigger">
-      <NuxtLink
-        :aria-current="undefined"
-        :to="link('/') + (portrait ? '' : '#edith')"
-        :aria-label="portrait ? t('edith.back') : t('home.art')"
-      >
-        <ArtThread :portrait="portrait" />
-      </NuxtLink>
+    <div ref="stage" class="art">
+      <ArtThread :portrait="portrait" :topic="active?.id" interactive @activate="returnToArt = true" />
     </div>
   </div>
 </template>

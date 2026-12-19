@@ -1,7 +1,7 @@
 import { expect, describe, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { languages, pages, projects, redirects, routes, topics, views } from '../../shared/site'
-import { ease } from '../../shared/art/thread'
+import { transport, DURATION } from '../../shared/art/fil/morph.mjs'
 import en from '../../i18n/locales/en.json'
 import fr from '../../i18n/locales/fr.json'
 
@@ -42,9 +42,14 @@ describe('Published portfolio', () => {
       }
     }
   })
-  it('clamps the portrait reveal and keeps reversal continuous', () => {
-    expect(ease(0.25, 0.75, 0)).toBe(0)
-    expect(ease(0.25, 0.75, 0.5)).toBe(0.5)
-    expect(ease(0.25, 0.75, 1)).toBe(1)
+  it('reverses from the exact frame on screen', () => {
+    const clock = transport()
+    clock.play(1)
+    clock.tick(0)
+    expect(clock.tick(DURATION / 2)).toBe(0.5)
+    clock.play(-1)
+    expect(clock.tick(1000)).toBe(0.5)
+    expect(clock.tick(1000 + DURATION / 2)).toBe(0)
+    expect(clock.direction).toBe(0)
   })
 })

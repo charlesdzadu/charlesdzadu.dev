@@ -34,6 +34,7 @@ export default defineNuxtConfig({
     ...Object.fromEntries(
       Object.entries(redirects).map(([from, to]) => [from, { redirect: { to, statusCode: 301 } }]),
     ),
+    '/art/fil-vivant.v1.json': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/images/**': { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } },
   },
 })

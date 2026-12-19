@@ -20,6 +20,38 @@
     "ask": "Ask Edith",
     "art": "See how the sculpture becomes a portrait of Charles Dzadu"
   },
+  "fil": {
+    "thread": "Thread",
+    "drag": "Pull a thread",
+    "pause": "Pause animation",
+    "resume": "Resume animation",
+    "simulation": "Simulate Edith’s expressions",
+    "rest": "Rest",
+    "listen": "Listen",
+    "think": "Think",
+    "talk": "Speak",
+    "area": {
+      "couronne": "Crown",
+      "orbite": "Side loops",
+      "sillage": "Lower loops",
+      "cheveux": "Hair",
+      "sourire": "Smile",
+      "menton": "Chin",
+      "front": "Forehead",
+      "joues": "Cheeks",
+      "regard": "Eyes",
+      "nez": "Nose",
+      "oreille": "Ear",
+      "profil": "Outline",
+      "iris": "Iris",
+      "paupieres": "Eyelids",
+      "sourcils": "Brows",
+      "levres": "Lips",
+      "moustache": "Moustache",
+      "temple": "Temple",
+      "jaw": "Jaw"
+    }
+  },
   "edith": {
     "label": "Edith · Scripted preview",
     "back": "Back to Charles",
